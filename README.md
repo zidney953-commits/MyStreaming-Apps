@@ -44,7 +44,8 @@ Semua versi APK Android, diurutkan dari yang **paling lama** sampai **terbaru**:
 | 2.2.11,26 | 22 Nov 2026 | Mulai Live lewat aplikasi TikTok + konfirmasi "Sudah live di TikTok" | 55,4 MB | [⬇️ APK v2.2](Aplikasi_MyStreaming/MyStreaming_v2.2.11%2C26.apk?raw=true) |
 | 2.3.11,26 | 22 Nov 2026 | Alarm pengingat lewat sistem Android (muncul walau aplikasi ditutup) | 56,6 MB | [⬇️ APK v2.3](Aplikasi_MyStreaming/MyStreaming_v2.3.11%2C26.apk?raw=true) |
 | 2.4.11,26 | 22 Nov 2026 | Pop up alarm penuh layar, termasuk di atas aplikasi lain | 56,6 MB | [⬇️ APK v2.4](Aplikasi_MyStreaming/MyStreaming_v2.4.11%2C26.apk?raw=true) |
-| **2.5.11,26 (terbaru)** | 22 Nov 2026 | Alarm native Android: suara berulang 2 menit, penuh layar di mana saja | 55,5 MB | [⬇️ **APK v2.5**](Aplikasi_MyStreaming/MyStreaming_v2.5.11%2C26.apk?raw=true) |
+| 2.5.11,26 | 22 Nov 2026 | Alarm native Android: suara berulang 2 menit, penuh layar di mana saja | 55,5 MB | [⬇️ APK v2.5](Aplikasi_MyStreaming/MyStreaming_v2.5.11%2C26.apk?raw=true) |
+| **2.6.11,26 (terbaru)** | 30 Nov 2026 | Menu **Uji kinerja (penelitian)**: ukur latensi & kuota polling, SSE, WebSocket | 56,0 MB | [⬇️ **APK v2.6**](Aplikasi_MyStreaming/MyStreaming_v2.6.11%2C26.apk?raw=true) |
 
 > Versi **1.0.0** dan **2.1.11,26** tidak tersedia untuk diunduh karena file APK-nya tertimpa sebelum setiap versi
 > disimpan sebagai file terpisah. Riwayat lengkapnya ada di [Riwayat versi](#riwayat-versi).
@@ -136,6 +137,7 @@ dashboard_MyStreaming_flutter/
 ├── lib/                              # Kode Dart bersama (Android, web, Windows)
 │   ├── main.dart                     # GetMaterialApp, AppBinding, navigasi & named routes
 │   ├── config.dart                   # URL Supabase, kunci publishable, versi aplikasi
+│   ├── bench/                        # Mode uji kinerja: klien polling, SSE, WebSocket + pencatat waktu
 │   ├── controllers/                  # GetX: live, jadwal, notifikasi, TikTok, alarm, pengaturan
 │   ├── models/                       # LiveSession, AppNotification (fromJson / toJson)
 │   ├── screens/                      # Dashboard, Jadwal, Form jadwal, Notifikasi, Detail live, Pengaturan
@@ -156,6 +158,7 @@ dashboard_MyStreaming_flutter/
 ├── web/                              # index.html, device_preview.html
 ├── windows/                          # Runner aplikasi desktop
 ├── backend/                          # Server Node.js lama (opsional)
+├── bench/                            # Server uji kinerja, analisis statistik, hasil CSV (lihat bench/README.md)
 ├── site/                             # Halaman Terms, Privacy, callback (GitHub Pages)
 ├── tool/make_icon.py                 # Pembuat ikon aplikasi
 └── Aplikasi_MyStreaming/             # File APK setiap versi
@@ -321,6 +324,22 @@ diperbarui otomatis dalam 1–2 menit.
 
 ---
 
+## Uji kinerja (penelitian)
+
+Folder [`bench/`](bench/README.md) berisi perangkat uji untuk paper *Evaluasi Code Sharing, Quota, dan Latensi
+Pembaruan*: server uji Node.js yang mengirim kejadian live streaming lewat **polling 1/5/15 s**, **SSE**, dan
+**WebSocket**, serta skrip analisis statistik.
+
+1. Laptop: klik dua kali `bench/jalankan_server.bat` (port 4000).
+2. HP (Wi-Fi yang sama): **Pengaturan → Uji kinerja (penelitian)**, isi alamat server dari jendela server, lalu
+   **Mulai uji**.
+3. Laptop: `python bench/analyze.py bench/results` → latensi (rata-rata, median, P95), kuota, uji statistik, grafik.
+
+Hasil uji klien web (Chrome) dan Android (Samsung Galaxy A55 lewat tethering USB) sudah tersimpan di
+`bench/results/` (`summary.csv`, `stats.txt`, grafik `latency_box.png` dan `tradeoff.png`).
+
+---
+
 ## Izin Android
 
 | Izin | Kegunaan |
@@ -355,6 +374,7 @@ diperbarui otomatis dalam 1–2 menit.
 | 2.3.11,26 | Alarm pengingat dijadwalkan di sistem Android (muncul di luar aplikasi / layar mati); APK disimpan per versi |
 | 2.4.11,26 | Alarm penuh layar di atas aplikasi lain (izin *Tampil di atas aplikasi lain*); halaman alarm penuh layar di aplikasi |
 | 2.5.11,26 | Alarm native Android (AlarmManager + foreground service): suara berulang 2 menit, mati saat Matikan/aplikasi dibuka, penuh layar di layar kunci dan di atas aplikasi lain, alarm dipasang ulang setelah restart |
+| 2.6.11,26 | Menu **Uji kinerja (penelitian)**: polling 1/5/15 s, SSE, dan WebSocket ke server uji `bench/`, waktu tampil dicatat setelah frame dirender, offset jam (algoritma Cristian); mode uji web lewat `?bench=1` |
 
 ---
 

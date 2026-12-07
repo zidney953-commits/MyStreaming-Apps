@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../bench/bench_page.dart';
 import '../config.dart' as config;
 import '../controllers/app_controllers.dart';
 import '../controllers/tiktok_controller.dart';
@@ -438,6 +439,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       subtitle: Text('Supabase Edge Function • tiktok'),
                     ),
                   ],
+                ),
+              ),
+              const SizedBox(height: 12),
+              Card(
+                child: ListTile(
+                  leading: const IconChip(
+                    icon: Icons.speed_rounded,
+                    color: AppColors.indigo,
+                    size: 36,
+                  ),
+                  title: const Text('Uji kinerja (penelitian)'),
+                  subtitle: const Text(
+                    'Mengukur latensi & kuota polling, SSE, dan WebSocket',
+                  ),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => Navigator.of(
+                    context,
+                  ).push(MaterialPageRoute(builder: (_) => const BenchPage())),
                 ),
               ),
               const SizedBox(height: 16),

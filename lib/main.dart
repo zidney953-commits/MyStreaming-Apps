@@ -1,6 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'bench/bench_page.dart';
 import 'config.dart';
 import 'controllers/tiktok_live_controller.dart';
 import 'controllers/alarm_controller.dart';
@@ -31,6 +33,11 @@ const int _tabNotifications = 2;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Mode uji kinerja penelitian di web: ?bench=1 (lihat bench/README.md).
+  if (kIsWeb && Uri.base.queryParameters['bench'] == '1') {
+    runApp(BenchApp(params: Uri.base.queryParameters));
+    return;
+  }
   // Alarm pengingat jadwal di sistem Android (bunyi walau di luar aplikasi).
   await SystemAlarmService.instance.init();
   // Tanpa kunci orientasi: tampilan menyesuaikan HP, tablet, dan laptop.

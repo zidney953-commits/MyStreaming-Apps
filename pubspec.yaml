@@ -3,7 +3,7 @@ description: Prototype Dashboard Notifikasi Live Streaming berbasis Flutter.
 publish_to: 'none'
 # Versi tampil: 2.5.11,26 (lihat lib/config.dart). Format pubspec harus
 # x.y.z, jadi bulan+tahun digabung: 1126 = 11,26. Angka setelah + = kode build.
-version: 2.5.1126+6
+version: 2.6.1126+7
 
 environment:
   sdk: '>=3.8.0 <4.0.0'
@@ -17,6 +17,8 @@ dependencies:
   get: ^4.7.3
   shared_preferences: ^2.5.3
   audioplayers: ^6.8.1
+  web_socket_channel: ^3.0.3
+  web: ^1.1.1
 
 dev_dependencies:
   flutter_test:

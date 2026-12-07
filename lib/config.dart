@@ -6,7 +6,7 @@ library;
 ///   5  = update ke-5 (bertambah setiap revisi/update)
 ///   11,26 = November 2026
 /// Saat update, naikkan angka tengah di sini DAN di pubspec.yaml.
-const String appVersion = '2.5.11,26';
+const String appVersion = '2.6.11,26';
 
 /// REST API utama: Supabase (tabel live_sessions & notifications).
 ///

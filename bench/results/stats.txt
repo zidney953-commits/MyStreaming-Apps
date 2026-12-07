@@ -1,0 +1,60 @@
+== Platform android, jaringan normal
+  Shapiro-Wilk Polling 1 s: W=0.9156, p=3.72e-23, n=1000
+  Shapiro-Wilk Polling 5 s: W=0.9529, p=2.28e-17, n=1000
+  Shapiro-Wilk Polling 15 s: W=0.9516, p=1.26e-17, n=1000
+  Shapiro-Wilk SSE: W=0.0656, p=1.63e-56, n=1000
+  Shapiro-Wilk WebSocket: W=0.9870, p=9.16e-08, n=1000
+  Levene: W=2407.18, p=0
+  Kruskal-Wallis: H=4085.5, df=4, p=0
+  Dunn Polling 1 s vs Polling 5 s: z=-16.06, p_Holm=0
+  Dunn Polling 1 s vs Polling 15 s: z=-28.33, p_Holm=0
+  Dunn Polling 1 s vs SSE: z=21.83, p_Holm=0
+  Dunn Polling 1 s vs WebSocket: z=22.50, p_Holm=0
+  Dunn Polling 5 s vs Polling 15 s: z=-12.27, p_Holm=0
+  Dunn Polling 5 s vs SSE: z=37.88, p_Holm=0
+  Dunn Polling 5 s vs WebSocket: z=38.56, p_Holm=0
+  Dunn Polling 15 s vs SSE: z=50.15, p_Holm=0
+  Dunn Polling 15 s vs WebSocket: z=50.82, p_Holm=0
+  Dunn SSE vs WebSocket: z=0.67, p_Holm=0.501
+== Platform web, jaringan normal
+  Shapiro-Wilk Polling 1 s: W=0.9037, p=1.36e-24, n=1000
+  Shapiro-Wilk Polling 5 s: W=0.9521, p=1.6e-17, n=1000
+  Shapiro-Wilk Polling 15 s: W=0.9514, p=1.17e-17, n=1000
+  Shapiro-Wilk SSE: W=0.4507, p=7.92e-48, n=1000
+  Shapiro-Wilk WebSocket: W=0.5457, p=6.66e-45, n=1000
+  Levene: W=2414.60, p=0
+  Kruskal-Wallis: H=4128.3, df=4, p=0
+  Dunn Polling 1 s vs Polling 5 s: z=-15.73, p_Holm=0
+  Dunn Polling 1 s vs Polling 15 s: z=-27.94, p_Holm=0
+  Dunn Polling 1 s vs SSE: z=22.35, p_Holm=0
+  Dunn Polling 1 s vs WebSocket: z=23.18, p_Holm=0
+  Dunn Polling 5 s vs Polling 15 s: z=-12.21, p_Holm=0
+  Dunn Polling 5 s vs SSE: z=38.08, p_Holm=0
+  Dunn Polling 5 s vs WebSocket: z=38.91, p_Holm=0
+  Dunn Polling 15 s vs SSE: z=50.29, p_Holm=0
+  Dunn Polling 15 s vs WebSocket: z=51.12, p_Holm=0
+  Dunn SSE vs WebSocket: z=0.83, p_Holm=0.405
+== Platform web, jaringan seluler
+  Shapiro-Wilk Polling 1 s: W=0.8690, p=4.49e-20, n=500
+  Shapiro-Wilk Polling 5 s: W=0.9519, p=1.1e-11, n=500
+  Shapiro-Wilk Polling 15 s: W=0.9513, p=9.04e-12, n=500
+  Shapiro-Wilk SSE: W=0.4621, p=3.95e-36, n=500
+  Shapiro-Wilk WebSocket: W=0.5003, p=3.6e-35, n=500
+  Levene: W=1201.70, p=0
+  Kruskal-Wallis: H=2069.1, df=4, p=0
+  Dunn Polling 1 s vs Polling 5 s: z=-10.96, p_Holm=0
+  Dunn Polling 1 s vs Polling 15 s: z=-19.60, p_Holm=0
+  Dunn Polling 1 s vs SSE: z=16.31, p_Holm=0
+  Dunn Polling 1 s vs WebSocket: z=16.29, p_Holm=0
+  Dunn Polling 5 s vs Polling 15 s: z=-8.64, p_Holm=0
+  Dunn Polling 5 s vs SSE: z=27.27, p_Holm=0
+  Dunn Polling 5 s vs WebSocket: z=27.25, p_Holm=0
+  Dunn Polling 15 s vs SSE: z=35.90, p_Holm=0
+  Dunn Polling 15 s vs WebSocket: z=35.89, p_Holm=0
+  Dunn SSE vs WebSocket: z=-0.02, p_Holm=0.985
+== Antarplatform (Mann-Whitney U, jaringan normal)
+  Polling 1 s android vs web: U=576620, p=2.97e-09
+  Polling 5 s android vs web: U=517380, p=0.178
+  Polling 15 s android vs web: U=515929, p=0.217
+  SSE android vs web: U=966274, p=8.44e-286
+  WebSocket android vs web: U=939508, p=3.72e-254
